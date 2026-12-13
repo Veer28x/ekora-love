@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12090e">
+  <title>EKORA — Just Two. One World.</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>EKORA<small>JUST TWO. ONE WORLD.</small></span></a>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-wrap">
+      <div class="hero">
+        <p class="eyebrow">A PRIVATE WORLD FOR TWO</p>
+        <h1>Two hearts.<br><em>One little universe.</em></h1>
+        <p class="muted">A shared space for your memories, notes and moments.</p>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs"><button id="loginTab" class="tab active">Login</button><button id="registerTab" class="tab">Create account</button></div>
+        <form id="authForm">
+          <label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+          <label id="displayNameWrap" class="hidden">Your name<input id="displayName" type="text" maxlength="40" placeholder="Your name"></label>
+          <button class="primary-btn full" type="submit" id="authSubmit">Enter EKORA</button>
+          <p id="authMessage" class="message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="setupView" class="setup-wrap hidden">
+      <div class="hero compact"><p class="eyebrow">YOUR SHARED SPACE</p><h1>Make it <em>ours.</em></h1><p class="muted">Create a private space or join your partner with their code.</p></div>
+      <div class="setup-grid">
+        <div class="panel"><h2>Create a space</h2><label>Partner's name<input id="partnerNameCreate" placeholder="Their name"></label><button id="createCoupleBtn" class="primary-btn full">Create our space</button></div>
+        <div class="panel"><h2>Join a space</h2><label>Invite code<input id="inviteCodeInput" maxlength="8" placeholder="8-character code"></label><button id="joinCoupleBtn" class="secondary-btn full">Join partner</button></div>
+      </div>
+      <p id="setupMessage" class="message"></p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <section class="welcome-row">
+        <div><p class="eyebrow">YOUR LITTLE UNIVERSE</p><h1 id="welcomeTitle">Welcome to <em>EKORA.</em></h1><p class="muted" id="partnerSubtitle">Just two. One world.</p></div>
+        <div class="invite-card"><small>YOUR INVITE CODE</small><strong id="inviteCodeDisplay">--------</strong><button id="copyInviteBtn" class="text-btn">Copy code</button></div>
+      </section>
+
+      <section id="homePage" class="page active-page">
+        <div class="feature-grid">
+          <article class="panel anniversary-card"><p class="eyebrow">OUR NEXT ANNIVERSARY</p><h2 id="anniversaryDate">27 May</h2><div class="countdown" id="anniversaryCountdown">Loading...</div><p class="muted">Another year, another chapter together.</p></article>
+          <article class="panel quote-card"><p class="eyebrow">A LITTLE REMINDER</p><blockquote id="quoteText">You are my favourite place to be.</blockquote><small id="quoteAuthor">— EKORA</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">OUR SPACE</p><h2>Made of little moments</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="memoriesPage"><span>♡</span><b>Memories</b><small>Keep the moments</small></button>
+          <button class="quick-card" data-page="notesPage"><span>✉</span><b>Love Notes</b><small>Words from the heart</small></button>
+          <button class="quick-card" data-page="drawingPage"><span>✎</span><b>Our Canvas</b><small>Draw together live</small></button>
+          <button class="quick-card" data-page="romanticPage"><span>✧</span><b>Romantic Corner</b><small>A little daily love</small></button>
+        </div>
+      </section>
+
+      <section id="memoriesPage" class="page">
+        <div class="section-heading"><div><p class="eyebrow">OUR GALLERY</p><h2>Shared memories</h2><p class="muted">Photos uploaded here appear on both phones.</p></div></div>
+        <div class="panel upload-panel"><label>Memory caption<input id="memoryCaption" maxlength="120" placeholder="A day worth remembering..."></label><label class="file-label">Choose a photo<input id="memoryFile" type="file" accept="image/*"></label><button id="uploadMemoryBtn" class="primary-btn">Upload memory</button><p id="memoryMessage" class="message"></p></div>
+        <div id="memoriesGrid" class="memories-grid"></div>
+      </section>
+
+      <section id="notesPage" class="page">
+        <div class="section-heading"><div><p class="eyebrow">WORDS WE KEEP</p><h2>Love Notes</h2></div></div>
+        <div class="panel note-editor"><input id="noteTitle" maxlength="80" placeholder="A title for this note"><select id="noteMood"><option>Romantic</option><option>Missing you</option><option>Thank you</option><option>Just because</option></select><textarea id="noteBody" rows="4" maxlength="3000" placeholder="Write something from your heart..."></textarea><button id="saveNoteBtn" class="primary-btn">Save love note</button><p id="noteMessage" class="message"></p></div>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+
+      <section id="drawingPage" class="page">
+        <div class="section-heading"><div><p class="eyebrow">TWO HANDS, ONE CANVAS</p><h2>Our shared canvas</h2><p class="muted">Draw together. Changes sync between both phones.</p></div></div>
+        <div class="panel canvas-panel">
+          <div class="draw-tools"><label>Colour<input id="drawColor" type="color" value="#e7a6bd"></label><label>Brush <input id="drawSize" type="range" min="2" max="18" value="5"></label><button id="clearMyDrawing" class="secondary-btn">Undo my last stroke</button><button id="clearCanvasBtn" class="danger-btn">Clear complete board</button></div>
+          <canvas id="coupleCanvas" aria-label="Shared drawing canvas"></canvas>
+          <p class="muted tiny">Tip: use your finger or a stylus. Clear complete board removes all strokes for both partners.</p>
+          <p id="drawingMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="romanticPage" class="page">
+        <div class="section-heading"><div><p class="eyebrow">A LITTLE LOVE, EVERY HOUR</p><h2>Romantic Corner</h2></div></div>
+        <div class="panel romantic-panel"><span class="big-heart">♡</span><blockquote id="romanticQuote">Every love story is beautiful, but ours is my favourite.</blockquote><small>YOUR HOURLY LOVE NOTE</small></div>
+      </section>
+
+      <section id="settingsPage" class="page">
+        <div class="section-heading"><div><p class="eyebrow">YOUR EKORA</p><h2>Settings</h2></div></div>
+        <div class="panel settings-panel"><h3>Account</h3><p id="accountEmail" class="muted"></p><label>Your display name<input id="profileName" maxlength="40" placeholder="Your name"></label><button id="saveProfileBtn" class="secondary-btn">Save profile</button><hr><h3>Shared space</h3><p class="muted">Your invite code is shared only with the person you want to join.</p><button id="logoutBtn" class="danger-btn">Log out</button><p id="settingsMessage" class="message"></p></div>
+      </section>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-item active" data-page="homePage"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page="memoriesPage"><span>♡</span>Memories</button>
+    <button class="nav-item" data-page="notesPage"><span>✉</span>Notes</button>
+    <button class="nav-item" data-page="drawingPage"><span>✎</span>Canvas</button>
+    <button class="nav-item" data-page="romanticPage"><span>✧</span>Love</button>
+  </nav>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
