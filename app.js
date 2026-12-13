@@ -371,3 +371,40 @@ $("saveProfileBtn").onclick=async()=>{
   }catch(e){setMessage("settingsMessage",friendlyError(e));}
 };
 $("logoutBtn").onclick=async()=>{try{await signOut(auth);}catch(e){toast(friendlyError(e));}};
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("clearCanvasBtn");
+
+  if (!btn) {
+    console.error("Clear button not found");
+    return;
+  }
+
+  btn.addEventListener("click", async () => {
+    if (!coupleId) {
+      alert("Shared space not connected");
+      return;
+    }
+
+    if (!confirm("Delete all drawings?")) return;
+
+    try {
+      const ref = collection(db, "couples", coupleId, "drawings");
+      const snap = await getDocs(ref);
+
+      const batch = writeBatch(db);
+      snap.docs.forEach(item => batch.delete(item.ref));
+      await batch.commit();
+
+      drawingItems = [];
+      activeStrokePoints = [];
+      activeStrokeId = null;
+      lastStrokeId = null;
+
+      renderCanvas();
+      alert("All drawings cleared ❤️");
+    } catch (e) {
+      console.error(e);
+      alert(e.message);
+    }
+  });
+});
