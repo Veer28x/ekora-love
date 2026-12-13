@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10090d">
+  <meta name="description" content="EKORA — Just two. One world.">
+  <title>EKORA — Just Two. One World.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-mark">E<span>✦</span></div>
+      <p class="eyebrow">JUST TWO. ONE WORLD.</p>
+      <h1>EKORA</h1>
+      <p class="muted auth-sub">Your little universe, made for two.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">Log in</button>
+        <button class="auth-tab" id="signupTab" type="button">Create account</button>
+      </div>
+      <form id="authForm">
+        <label id="nameWrap" class="field hidden">Your name<input id="nameInput" autocomplete="name" placeholder="Your name"></label>
+        <label class="field">Email address<input id="emailInput" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field">Password<input id="passwordInput" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <p id="authError" class="error" aria-live="polite"></p>
+        <button id="authSubmit" class="primary-btn full" type="submit">Log in <span>→</span></button>
+      </form>
+      <p class="tiny muted">Private space for you and your person.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="EKORA home"><span class="brand-mini">E✦</span><span>EKORA</span></a>
+      <div class="top-actions">
+        <span id="syncStatus" class="sync-status">● Connecting</span>
+        <button class="icon-btn" id="settingsShortcut" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR SHARED UNIVERSE</p><h2 id="helloTitle">Hello, love.</h2><p class="muted">A little space that belongs to both of you.</p></div>
+          <div class="date-chip" id="todayDate"></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="couple-photo-wrap"><img id="partnerPhoto" src="./assets/avatar.svg" alt="Partner photo"></div>
+          <div class="hero-copy"><p class="eyebrow">MY FAVOURITE PERSON</p><h1 id="partnerNameDisplay">Your person</h1><p id="coupleSub" class="hero-sub">Two hearts. One little universe.</p></div>
+          <button class="edit-profile" id="editProfileBtn" type="button">Edit profile ↗</button>
+        </div>
+        <div id="coupleSetup" class="setup-card hidden">
+          <p class="eyebrow">START YOUR UNIVERSE</p><h3>Bring your person in.</h3><p class="muted">Create a private space and share the invite code, or join your partner's space.</p>
+          <div class="setup-actions"><button id="createCoupleBtn" class="primary-btn" type="button">Create our space</button><button id="joinCoupleBtn" class="soft-btn" type="button">Join with code</button></div>
+          <p id="setupError" class="error"></p>
+        </div>
+        <div class="invite-strip hidden" id="inviteStrip"><div><span class="eyebrow">YOUR INVITE CODE</span><strong id="inviteCodeDisplay">------</strong></div><button id="copyInviteBtn" class="soft-btn" type="button">Copy code</button></div>
+        <div class="section-heading"><div><p class="eyebrow">A LITTLE EVERYDAY MAGIC</p><h3>Your space at a glance</h3></div></div>
+        <div class="stats-grid">
+          <button class="stat-card" data-page="memories"><span class="stat-icon">♡</span><strong id="memoryCount">0</strong><small>Memories</small></button>
+          <button class="stat-card" data-page="notes"><span class="stat-icon">✎</span><strong id="noteCount">0</strong><small>Love notes</small></button>
+          <button class="stat-card" data-page="romantic"><span class="stat-icon">✦</span><strong>∞</strong><small>Little reminders</small></button>
+        </div>
+        <div class="anniversary-card">
+          <p class="eyebrow">OUR SPECIAL DATE</p><div class="anniversary-date">27 MAY 2026</div>
+          <h3 id="anniversaryHeading">Next anniversary</h3><p id="anniversaryCountdown" class="anniversary-countdown">Loading your countdown…</p>
+          <small id="anniversaryYears">A date to keep forever ♡</small>
+        </div>
+        <div class="quote-card"><span>“</span><p id="homeQuote">In a world of ordinary things, you are my favourite extraordinary.</p><small>— A little EKORA thought</small></div>
+      </section>
+
+      <section class="page" id="page-memories">
+        <div class="page-heading"><p class="eyebrow">OUR LITTLE TIME CAPSULE</p><h2>Memories</h2><p class="muted">Keep the moments you never want to lose.</p></div>
+        <div class="upload-card"><div><strong>Add a memory</strong><p class="muted">Choose a photo and give the moment a name.</p></div><button id="addMemoryBtn" class="primary-btn" type="button">＋ Add photo</button></div>
+        <div id="memoryGrid" class="memory-grid"><div class="empty-state">Your favourite moments will live here. ♡</div></div>
+        <div class="drawing-card">
+          <div class="drawing-heading"><div><p class="eyebrow">CREATE SOMETHING TOGETHER</p><h3>Our shared canvas</h3><p class="muted">Draw together. Your partner's strokes appear here too.</p></div></div>
+          <div class="drawing-tools"><label>Pen colour <input id="drawColor" type="color" value="#f2b8ca" aria-label="Pen colour"></label><label>Size <input id="drawSize" type="range" min="2" max="16" value="5" aria-label="Pen size"></label><button id="clearMyDrawing" class="soft-btn" type="button">Clear my last stroke</button></div>
+          <canvas id="coupleCanvas" aria-label="Shared drawing canvas"></canvas>
+          <small class="drawing-hint">Use your finger to draw. Strokes sync with your shared EKORA space.</small>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-heading"><p class="eyebrow">WORDS FROM THE HEART</p><h2>Love notes</h2><p class="muted">Tiny letters. Big feelings. Always yours.</p></div>
+        <div class="notes-toolbar"><input id="noteSearch" class="search-input" placeholder="Search your little letters…" aria-label="Search love notes"><button id="newNoteBtn" class="primary-btn" type="button">＋ Write a note</button></div>
+        <div class="note-filters"><button class="filter-chip active" data-filter="all">All notes</button><button class="filter-chip" data-filter="pinned">Pinned ♡</button><button class="filter-chip" data-filter="mine">By me</button></div>
+        <div id="notesGrid" class="notes-grid"><div class="empty-state">Your love letters will appear here. ♡</div></div>
+      </section>
+
+      <section class="page" id="page-romantic">
+        <div class="page-heading"><p class="eyebrow">A SOFT REMINDER</p><h2>Romantic corner</h2><p class="muted">A little dose of love, refreshed every hour.</p></div>
+        <div class="romantic-card"><div class="sparkle">✦</div><p class="eyebrow">YOUR HOURLY LOVE NOTE</p><blockquote id="romanticQuote"></blockquote><div class="quote-footer"><span>Made of love, just for two</span><button id="refreshQuoteBtn" class="icon-btn" title="New quote">↻</button></div></div>
+        <div class="prompt-card"><p class="eyebrow">TONIGHT'S LITTLE QUESTION</p><h3 id="dailyPrompt">What is one tiny thing your person does that makes your day?</h3><p class="muted">Ask each other. Listen closely. Keep the answer.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><p class="eyebrow">MAKE IT YOURS</p><h2>Settings</h2><p class="muted">Your profile, your shared space, your controls.</p></div>
+        <div class="settings-card">
+          <div class="settings-profile"><img id="settingsPhoto" src="./assets/avatar.svg" alt=""><div><strong id="settingsName">Your profile</strong><small id="settingsEmail"></small></div><button id="settingsEditProfile" class="soft-btn">Edit</button></div>
+          <div class="setting-row"><div><strong>Partner name</strong><small>Shown on your dashboard</small></div><span id="settingsPartnerName" class="setting-value">Not set</span></div>
+          <div class="setting-row"><div><strong>Shared invite code</strong><small>Use this to invite your person</small></div><button id="settingsCopyCode" class="text-btn">Copy</button></div>
+          <div class="setting-row"><div><strong>Photo uploads</strong><small>Securely uploaded to your Cloudinary space</small></div><span class="setting-value">Enabled</span></div>
+        </div>
+        <div class="settings-card danger-card"><div><strong>Account</strong><p class="muted">Sign out of this device.</p><button id="logoutBtn" class="danger-btn" type="button">Log out</button></div></div>
+        <p class="tiny muted center">EKORA · JUST TWO. ONE WORLD.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="memories"><span>♡</span><small>Memories</small></button>
+      <button class="nav-item" data-page="notes"><span>✎</span><small>Love notes</small></button>
+      <button class="nav-item" data-page="romantic"><span>✦</span><small>Romance</small></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <dialog id="profileDialog" class="modal"><form method="dialog" id="profileForm"><div class="modal-head"><div><p class="eyebrow">YOUR TWO-PERSON WORLD</p><h3>Couple profile</h3></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><label class="field">Your name<input id="myNameInput" maxlength="40" placeholder="Your name"></label><label class="field">Partner's name<input id="partnerNameInput" maxlength="40" placeholder="Your favourite person"></label><label class="field">Partner photo URL <small class="muted">(optional)</small><input id="partnerPhotoInput" type="url" placeholder="https://…"></label><button id="saveProfileBtn" class="primary-btn full" type="button">Save profile</button></form></dialog>
+
+  <dialog id="noteDialog" class="modal note-modal"><form method="dialog" id="noteForm"><div class="modal-head"><div><p class="eyebrow">A LETTER FROM THE HEART</p><h3 id="noteModalTitle">Write a love note</h3></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><input id="noteTitle" class="note-title-input" maxlength="90" placeholder="Give your note a little title…"><div class="note-meta"><select id="noteMood" aria-label="Note mood"><option value="♡ Sweet">♡ Sweet</option><option value="✦ Romantic">✦ Romantic</option><option value="☀ Thankful">☀ Thankful</option><option value="☾ Missing you">☾ Missing you</option><option value="∞ Forever">∞ Forever</option></select><label class="pin-toggle"><input id="notePinned" type="checkbox"> Pin this note</label></div><textarea id="noteBody" maxlength="5000" placeholder="Write what your heart wants to say…" required></textarea><div class="editor-footer"><small id="noteCharCount">0 / 5000</small><button id="saveNoteBtn" class="primary-btn" type="button">Save love note ♡</button></div></form></dialog>
+
+  <dialog id="joinDialog" class="modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">JOIN YOUR PERSON</p><h3>Enter invite code</h3></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><label class="field">Six-character code<input id="joinCodeInput" maxlength="6" autocapitalize="characters" placeholder="ABC123"></label><p id="joinError" class="error"></p><button id="confirmJoinBtn" class="primary-btn full" type="button">Join our space</button></form></dialog>
+
+  <input id="memoryFileInput" type="file" accept="image/*" hidden>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

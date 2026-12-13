@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMember(coupleId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/couples/$(coupleId))
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.members;
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn() && request.auth.uid == userId;
+      allow read, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // Invite documents expose only a random six-character code and the couple document ID.
+    match /inviteCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.coupleId is string
+        && request.resource.data.createdAt is timestamp
+        && code.size() == 6
+        && exists(/databases/$(database)/documents/couples/$(request.resource.data.coupleId))
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(request.resource.data.coupleId)).data.members
+        && get(/databases/$(database)/documents/couples/$(request.resource.data.coupleId)).data.inviteCode == code;
+      allow update, delete: if false;
+    }
+
+    match /couples/{coupleId} {
+      allow create: if signedIn()
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.inviteCode is string
+        && request.resource.data.inviteCode.size() == 6;
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow update: if signedIn() && (
+        request.auth.uid in resource.data.members
+        || (
+          resource.data.inviteCode == request.resource.data.inviteCode
+          && request.resource.data.members.size() == resource.data.members.size() + 1
+          && request.auth.uid in request.resource.data.members
+          && request.resource.data.members.hasAll(resource.data.members)
+          && resource.data.members.size() == 1
+        )
+      );
+      allow delete: if false;
+
+      match /notes/{noteId} {
+        allow read, create, update, delete: if isMember(coupleId);
+      }
+      match /memories/{memoryId} {
+        allow read, create, update, delete: if isMember(coupleId);
+      }
+      match /drawings/{strokeId} {
+        allow read, create, update, delete: if isMember(coupleId);
+      }
+      match /settings/{settingId} {
+        allow read, create, update: if isMember(coupleId);
+        allow delete: if false;
+      }
+    }
+  }
+}

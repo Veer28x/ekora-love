@@ -1,0 +1,17 @@
+{
+  "name": "EKORA \u2014 Just Two. One World.",
+  "short_name": "EKORA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10090d",
+  "theme_color": "#10090d",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
